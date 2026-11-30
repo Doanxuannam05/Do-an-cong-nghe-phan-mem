@@ -31,6 +31,24 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     setServerUrl(getApiBaseUrl())
   }, [])
 
+  const showConnectionErrorAlert = (err: any) => {
+    Alert.alert(
+      'Không thể kết nối máy chủ',
+      `Không thể kết nối đến máy chủ hiện tại.\n\nIP Wi-Fi mới của máy tính là: 172.20.10.13\n\nBạn có muốn cập nhật sang IP này không?`,
+      [
+        { text: 'Kiểm tra lại', style: 'cancel' },
+        {
+          text: 'Cập nhật IP 172.20.10.13',
+          onPress: async () => {
+            await setApiBaseUrl('http://172.20.10.13:3001/api')
+            setServerUrl('http://172.20.10.13:3001/api')
+            Alert.alert('Đã cập nhật', 'Đã chuyển sang http://172.20.10.13:3001/api. Hãy thử đăng nhập lại!')
+          },
+        },
+      ]
+    )
+  }
+
   const handleLogin = async () => {
     if (!email.trim() || !password) {
       Alert.alert('Thông báo', 'Vui lòng nhập đầy đủ email và mật khẩu')
@@ -40,7 +58,11 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     try {
       await login(email.trim(), password)
     } catch (err: any) {
-      Alert.alert('Đăng nhập thất bại', err.message || 'Lỗi không xác định')
+      if (err?.code === 'NETWORK_ERROR' || err?.message?.includes('Không thể kết nối')) {
+        showConnectionErrorAlert(err)
+      } else {
+        Alert.alert('Đăng nhập thất bại', err.message || 'Lỗi không xác định')
+      }
     } finally {
       setLoading(false)
     }
@@ -51,7 +73,11 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     try {
       await quickLogin(role)
     } catch (err: any) {
-      Alert.alert('Đăng nhập thất bại', err.message || 'Lỗi không xác định')
+      if (err?.code === 'NETWORK_ERROR' || err?.message?.includes('Không thể kết nối')) {
+        showConnectionErrorAlert(err)
+      } else {
+        Alert.alert('Đăng nhập thất bại', err.message || 'Lỗi không xác định')
+      }
     } finally {
       setLoading(false)
     }
@@ -223,17 +249,17 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
               <View style={styles.quickIpRow}>
                 <TouchableOpacity
-                  style={styles.quickIpBtn}
-                  onPress={() => setServerUrl('http://192.168.1.21:3001/api')}
+                  style={[styles.quickIpBtn, { backgroundColor: Colors.primaryGhost, borderWidth: 1, borderColor: Colors.primaryLight }]}
+                  onPress={() => setServerUrl('http://172.20.10.13:3001/api')}
                 >
-                  <Text style={styles.quickIpText}>192.168.1.21</Text>
+                  <Text style={[styles.quickIpText, { color: Colors.primaryDark, fontWeight: '700' }]}>172.20.10.13 (Hiện tại)</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
                   style={styles.quickIpBtn}
-                  onPress={() => setServerUrl('http://10.0.2.2:3001/api')}
+                  onPress={() => setServerUrl('http://192.168.1.21:3001/api')}
                 >
-                  <Text style={styles.quickIpText}>Android Emu</Text>
+                  <Text style={styles.quickIpText}>192.168.1.21</Text>
                 </TouchableOpacity>
               </View>
 

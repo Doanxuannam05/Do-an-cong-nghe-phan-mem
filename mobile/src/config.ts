@@ -9,7 +9,7 @@ export function getDefaultApiUrl(): string {
     return 'http://localhost:3001/api'
   }
   // Cả iOS và Android máy thật đều cần IP Wi-Fi LAN của máy tính
-  return 'http://172.20.6.135:3001/api'
+  return 'http://172.20.10.13:3001/api'
 }
 
 let currentApiUrl = getDefaultApiUrl()

@@ -34,15 +34,15 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const showConnectionErrorAlert = (err: any) => {
     Alert.alert(
       'Không thể kết nối máy chủ',
-      `Không thể kết nối đến máy chủ hiện tại.\n\nIP Wi-Fi mới của máy tính là: 172.20.10.13\n\nBạn có muốn cập nhật sang IP này không?`,
+      `Không thể kết nối đến máy chủ hiện tại.\n\nIP Wi-Fi của máy tính là: 172.20.6.135:3001\n\nBạn có muốn cập nhật sang IP này không?`,
       [
         { text: 'Kiểm tra lại', style: 'cancel' },
         {
-          text: 'Cập nhật IP 172.20.10.13',
+          text: 'Cập nhật IP 172.20.6.135',
           onPress: async () => {
-            await setApiBaseUrl('http://172.20.10.13:3001/api')
-            setServerUrl('http://172.20.10.13:3001/api')
-            Alert.alert('Đã cập nhật', 'Đã chuyển sang http://172.20.10.13:3001/api. Hãy thử đăng nhập lại!')
+            await setApiBaseUrl('http://172.20.6.135:3001/api')
+            setServerUrl('http://172.20.6.135:3001/api')
+            Alert.alert('Đã cập nhật', 'Đã chuyển sang http://172.20.6.135:3001/api. Hãy thử đăng nhập lại!')
           },
         },
       ]
@@ -250,16 +250,16 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
               <View style={styles.quickIpRow}>
                 <TouchableOpacity
                   style={[styles.quickIpBtn, { backgroundColor: Colors.primaryGhost, borderWidth: 1, borderColor: Colors.primaryLight }]}
-                  onPress={() => setServerUrl('http://172.20.10.13:3001/api')}
+                  onPress={() => setServerUrl('http://172.20.6.135:3001/api')}
                 >
-                  <Text style={[styles.quickIpText, { color: Colors.primaryDark, fontWeight: '700' }]}>172.20.10.13 (Hiện tại)</Text>
+                  <Text style={[styles.quickIpText, { color: Colors.primaryDark, fontWeight: '700' }]}>172.20.6.135 (Hiện tại)</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
                   style={styles.quickIpBtn}
-                  onPress={() => setServerUrl('http://192.168.1.21:3001/api')}
+                  onPress={() => setServerUrl('http://172.20.10.13:3001/api')}
                 >
-                  <Text style={styles.quickIpText}>192.168.1.21</Text>
+                  <Text style={styles.quickIpText}>172.20.10.13</Text>
                 </TouchableOpacity>
               </View>
 
